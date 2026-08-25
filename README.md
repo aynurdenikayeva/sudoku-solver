@@ -64,6 +64,8 @@ sudoku/
 │
 ├── pom.xml
 └── README.md
+```
+
 ---
 
 ## 📸 Screenshots
