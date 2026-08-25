@@ -1,57 +1,62 @@
 <!DOCTYPE html>
-<html lang="az"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Sudoku Game</title>
-    <link rel="stylesheet"
-          th:href="@{/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
+
 <div class="container">
     <h1>Sudoku</h1>
-    <div class="message" th:if="${message}" th:text="${message}">
+
+    <div class="message" th:if="${message}" th:text="${message}"></div>
+
+    <div class="completed-message" th:if="${completed}">
+        🎉 Təbriklər! Oyuna yenidən başlayın!
     </div>
 
     <table class="sudoku-board">
         <tbody>
         <tr th:each="row, rowStat : ${board}">
             <td th:each="number, colStat : ${row}"
-                th:text="${number == 0 ? '' : number}"
-                th:classappend="
-                    ${colStat.index == 2 || colStat.index == 5
-                    ? 'right-border' : ''}
-                    +
-                    ${rowStat.index == 2 || rowStat.index == 5
-                    ? ' bottom-border' : ''}">
+                th:classappend="${(colStat.index == 2 || colStat.index == 5 ? 'right-border ' : '') + (rowStat.index == 2 || rowStat.index == 5 ? 'bottom-border' : '')}">
+
+                <span th:if="${fixed[rowStat.index][colStat.index]}"
+                      th:text="${number}">
+                </span>
+
+                <form th:if="${!fixed[rowStat.index][colStat.index]}"
+                      th:action="@{/sudoku/add}"
+                      method="post"
+                      class="cell-form">
+
+                    <input type="hidden" name="row" th:value="${rowStat.index}">
+                    <input type="hidden" name="col" th:value="${colStat.index}">
+
+                    <input class="cell-input"
+                           type="text"
+                           inputmode="numeric"
+                           maxlength="1"
+                           name="number"
+                           autocomplete="off"
+                           onchange="this.form.submit()"
+                           th:value="${number == 0 ? '' : number}">
+                </form>
             </td>
         </tr>
         </tbody>
     </table>
 
-    <div class="form-container">
-        <h2>Rəqəm əlavə et</h2>
-        <form th:action="@{/sudoku/add}" method="post">
-            <div class="input-group">
-                <label>Sətir</label>
-                <input type="number" name="row" min="0" max="8" required>
-            </div>
-            <div class="input-group">
-                <label>Sütun</label>
-                <input type="number" name="col" min="0" max="8" required>
-            </div>
-            <div class="input-group">
-                <label>Rəqəm</label>
-                <input type="number" name="number" min="1" max="9" required>
-            </div>
-            <button type="submit">Əlavə et</button>
-        </form>
-        <form th:action="@{/sudoku/clear}" method="post">
-            <button type="submit" class="clear-btn">Lövhəni təmizlə</button>
-        </form>
+    <div class="info">
+        <p>💡 Boş xanaya rəqəm yaz və <b>Enter</b> bas (və ya xanadan kənara kliklə).</p>
     </div>
+
+    <form th:action="@{/sudoku/new}" method="post" class="new-game-form">
+        <button type="submit" class="new-game-btn">🎮 Yeni oyun</button>
+    </form>
 </div>
+
 </body>
 </html>
