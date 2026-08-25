@@ -64,6 +64,7 @@ sudoku/
 │
 ├── pom.xml
 └── README.md
+---
 ## 📸 Screenshot
 
 ![Sudoku Game]<img width="607" height="836" alt="Screenshot 2026-08-25 174120" src="https://github.com/user-attachments/assets/4a9e62c2-7cac-4a3b-9e95-90f2bf6c067d" />
