@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="az"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Game</title>
+    <link rel="stylesheet"
+          th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Sudoku</h1>
+    <div class="message" th:if="${message}" th:text="${message}">
+    </div>
+
+    <table class="sudoku-board">
+        <tbody>
+        <tr th:each="row, rowStat : ${board}">
+            <td th:each="number, colStat : ${row}"
+                th:text="${number == 0 ? '' : number}"
+                th:classappend="
+                    ${colStat.index == 2 || colStat.index == 5
+                    ? 'right-border' : ''}
+                    +
+                    ${rowStat.index == 2 || rowStat.index == 5
+                    ? ' bottom-border' : ''}">
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="form-container">
+        <h2>Rəqəm əlavə et</h2>
+        <form th:action="@{/sudoku/add}" method="post">
+            <div class="input-group">
+                <label>Sətir</label>
+                <input type="number" name="row" min="0" max="8" required>
+            </div>
+            <div class="input-group">
+                <label>Sütun</label>
+                <input type="number" name="col" min="0" max="8" required>
+            </div>
+            <div class="input-group">
+                <label>Rəqəm</label>
+                <input type="number" name="number" min="1" max="9" required>
+            </div>
+            <button type="submit">Əlavə et</button>
+        </form>
+        <form th:action="@{/sudoku/clear}" method="post">
+            <button type="submit" class="clear-btn">Lövhəni təmizlə</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

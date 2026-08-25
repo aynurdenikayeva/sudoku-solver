@@ -1,0 +1,95 @@
+* {
+margin:0;
+padding:0;
+box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+h1 {
+    margin-bottom: 20px;
+    font-size: 40px;
+}
+.message {
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 5px;
+}
+.sudoku-board {
+    border-collapse: collapse;
+    margin: 0 auto;
+    border: 3px solid #222;
+}
+.sudoku-board td {
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 24px;
+    font-weight: bold;
+    border: 1px solid #999;
+    background: white;
+}
+.sudoku-board td.right-border {
+    border-right: 3px solid #222;
+}
+.sudoku-board td.bottom-border {
+    border-bottom: 3px solid #222;
+}
+.form-container {
+    margin-top: 30px;
+}
+.form-container h2 {
+    margin-bottom: 15px;
+}
+form {
+    margin-bottom: 15px;
+}
+.input-group {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.input-group label {
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 80px;
+    padding: 8px;
+    font-size: 16px;
+}
+button {
+    border: none;
+    padding: 10px 25px;
+    background: #1976d2;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:hover {
+    background: #125ca1;
+}
+.clear-btn {
+    background: #d32f2f;
+}
+.clear-btn:hover {
+    background: #a51f1f;
+}
