@@ -41,7 +41,8 @@
                            maxlength="1"
                            name="number"
                            autocomplete="off"
-                           onchange="this.form.submit()"
+                           onkeydown="if(event.key === 'Enter'){ event.preventDefault(); this.form.requestSubmit(); }"
+                           onchange="this.form.requestSubmit()"
                            th:value="${number == 0 ? '' : number}">
                 </form>
             </td>
